@@ -437,7 +437,7 @@ code {
 }
 
 .hero-copy {
-  max-width: 900px;
+  max-width: 1100px;
 }
 
 .hero h1 {
@@ -448,8 +448,15 @@ code {
   letter-spacing: -0.035em;
 }
 
-.hero h1 .nowrap {
+.hero h1 .hero-accent {
   color: var(--face-mid);
+}
+
+/* Two lines from tablet up: the claim, then the part in the accent. */
+@media (min-width: 641px) {
+  .hero h1 .hero-accent {
+    display: block;
+  }
 }
 
 .hero .lede {

@@ -427,7 +427,7 @@ export default async function Home() {
           <div className="container">
             <div className="hero-copy">
               <h1>
-                Your code stays <span className="nowrap">as it is.</span>
+                Your IaC stays <span className="hero-accent">under your control.</span>
               </h1>
               <p className="lede">
                 Terrakube is the open source platform that runs, reviews and manages Terraform and OpenTofu at scale.
