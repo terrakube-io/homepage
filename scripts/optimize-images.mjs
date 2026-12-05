@@ -31,6 +31,8 @@ for (const [file, size] of Object.entries(icons)) {
   const { name } = parse(file);
   jobs.push(sharp(join("assets/icons", file), { density: 300 }).resize({ height: size }).webp({ quality: 90, alphaQuality: 100 }).toFile(join(out, `${name}.webp`)));
 }
+// poster of the hero video (public/video/terrakube-teaser.mp4): the frame the hook settles on.
+jobs.push(sharp("assets/teaser-poster.png").resize({ width: 1600 }).webp({ quality: 80 }).toFile(join(out, "teaser-poster.webp")));
 // favicon: a 64px PNG from the brand mark replaces the 231 KB favicon.ico.
 jobs.push(sharp("assets/icons/terrakube.png").resize({ width: 64, height: 64, fit: "contain", background: { r: 0, g: 0, b: 0, alpha: 0 } }).png().toFile("public/favicon.png"));
 await Promise.all(jobs);

@@ -10,7 +10,8 @@ const API = "https://api.github.com/repos/terrakube-io/terrakube";
 const POLL_MS = 60_000;
 const BACKOFF_MS = 10 * 60_000;
 
-export const formatStars = (n: number) => new Intl.NumberFormat("en").format(n);
+// No thousands separator: "1019" reads as a count on the button, "1,019" as two numbers.
+export const formatStars = (n: number) => new Intl.NumberFormat("en", { useGrouping: false }).format(n);
 export const formatDate = (iso: string) =>
   new Intl.DateTimeFormat("en", { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" }).format(new Date(iso));
 
